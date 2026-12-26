@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos BIC</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f7f7f7;
+        }
+        header {
+            background: linear-gradient(90deg, #f5d000, #ffd84d, #f5d000);
+            text-align: center;
+            padding: 30px;
+            box-shadow: 0 4px 10px gray;
+        }
+        header h1 {
+            font-size: 40px;
+            margin: 0;
+            text-shadow: 3px 3px 4px white;
+        }
+        header p {
+            font-size: 20px;
+            font-style: italic;
+        }
+        .productos {
+            text-align: center;
+            padding: 40px;
+        }
+        .productos h2 {
+            font-size: 32px;
+        }
+        .tarjetas {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            max-width: 900px;
+            margin: auto;
+        }
+        .producto {
+            background-color: white;
+            width: 100;
+            padding: 15px;
+            border-radius: 15px;
+            border: 1.5px solid #e6c84f;
+            box-shadow: 0 3px 10px rgba( 0, 0, 0, 1.12);
+        }
+        .producto button {
+            background-color: #f5d000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        header hr {
+            width: 100px;
+            border: 0;
+            border-top: 3px solid white;
+            margin: 10px auto; 
+        }
+        .frase {
+            font-weight: bold;
+            font-size: 18px;
+            font-style: italic;
+            text-shadow: 2px 2px 4px white;
+        }
+        .categorias {
+            display: flex;
+            justify-content: center;
+            gap: 15px; 
+            padding: 20px;
+            background-color: white;
+            flex-wrap: wrap;
+        }
+        .categorias a {
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+            padding: 10px 18px;
+            border-radius: 25px;
+            background-color: #f7d600;
+            box-shadow: 0 3px 6px gray;
+            transition: 0.3s;
+        }
+        .categorias a:hover {
+            background-color: #ffb900;
+            color: 000;
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px gray;
+        }
+        .producto img{
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+        }
+        .visor {
+                display: none;
+                position: fixed;
+                z-index: 1000;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.75);
+                justify-content: center;
+                align-items: center;
+        }
+        .visor img {
+                 max-width: 80%;
+                 max-height: 80%;
+                 border-radius: 15px;
+                 box-shadow: 0 4px 20px black;
+        }
+        .cerrar {
+                position: absolute;
+                top: 20px;
+                right: 35px;
+                font-size: 45px;
+                color: white;
+                cursor: pointer;
+        }        
+* {
+    box-sizing: border-box;
+}
+
+.tarjetas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.producto {
+    width: 100%;
+}
+
+.producto img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+}
+
+@media screen and (max-width: 768px) {
+
+    .tarjetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .productos {
+        padding: 20px 12px;
+    }
+
+    header {
+        padding: 22px 12px;
+    }
+
+    header h1 {
+        font-size: 32px;
+    }
+
+    header p {
+        font-size: 16px;
+    }
+
+    .categorias {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .categorias a {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+
+    .producto {
+        padding: 10px;
+    }
+
+    .producto img {
+        height: 160px;
+    }
+
+    .producto button {
+        padding: 9px 12px;
+    }
+}
+
+@media screen and (max-width: 360px) {
+
+    .tarjetas {
+        gap: 8px;
+    }
+
+    .producto {
+        padding: 7px;
+    }
+
+    .producto img {
+        height: 130px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Productos BIC</h1>
+        <hr>
+        <p class="frase">CALIDAD Y COLOR PARA TUS IDEAS</p>
+    </header>
+
+    <nav class="categorias">
+        <a href="#" onclick="mostrarCategoria('todos')">Todos</a>
+        <a href="#"onclick="mostrarCategoria('boligrafos')">Bolígrafos</a>
+        <a href="#" onclick="mostrarCategoria('marcatextos')">Marcatextos</a>
+        <a href="#" onclick="mostrarCategoria('rotuladores')">Rotuladores</a>
+        <a href="#" onclick="mostrarCategoria('colores')">Colores</a>
+        <a href="#" onclick="mostrarCategoria('lapices')">Lápices</a>
+        <a href="#" onclick="mostrarCategoria('correctores')">Correctores</a>
+        <a href="#" onclick="mostrarCategoria('rastrillos')">Rastrillos</a>
+        <a href="#" onclick="mostrarCategoria('marcador')">Marcador</a>
+        <a href="#" onclick="mostrarCategoria('plumones')">Plumones</a>
+    </nav>
+
+    <main>
+        <section class="productos">
+            <h2>Nuestros productos</h2>
+            <div class="tarjetas">
+
+                <div class="producto boligrafos">
+                    <img src="imagenes/1,2diamante.jpg" alt="Producto BIC">
+                    <p>Tinta azul, Punto grueso. 12 piezas</p>
+                    <p>$35.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/1,2diamante-lapicero.jpg')">
+                        Ver producto
+                    </button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/cristalmediano-caja.jpg" alt="Producto BIC">
+                    <p>Tinta azul, Punto mediano. 12 piezas</p>
+                    <p>$30.00</p>
+                    <p>Disponibles: 4</p>
+                    <button onclick="verProducto('imagenes/cristalmediano-lapicero.jpg')">
+                        Ver producto
+                    </button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/cristal-negro-caja.jpg" alt="Producto BIC">
+                    <p>Tinta negra, Punto mediano. 12 piezas</p>
+                    <p>$30.00</p>
+                    <p>Disponibles: 4</p>
+                    <button onclick="verProducto('imagenes/cristal-negro-lapicero.jpg')">
+                        Ver producto
+                    </button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/cajfino.jpg" alt="Producto BIC">
+                    <p>Tinta azul, Punto fino. 12 piezas</p>
+                    <p>$35.00</p>
+                    <p>Disponibles: 2</p>
+                    <button onclick="verProducto('imagenes/bolfino.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/medcaj.jpg" alt="Producto BIC">
+                    <p>Tinta roja. Punto mediano. 12 piezas</p>
+                    <p>$30.00</p>
+                    <p>Disponibles: 2</p>
+                    <button onclick="verProducto('imagenes/bolimed.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/cristalmediano-caja.jpg" alt="Producto BIC">
+                    <p>Tinta azul, Punto mediano. 12 piezas</p>
+                    <p>$30.00</p>
+                    <p>Disponibles: 4</p>
+                    <button onclick="verProducto('imagenes/cristalmediano-lapicero.jpg')">
+                        Ver producto
+                    </button>
+                </div>
+                <div class="producto bilografos">
+                    <img src="imagenes/diamante.jpg" alt="Producto BIC">
+                    <p>Tinta azul. Punto ultra fino. 10 piezas</p>
+                    <p>$45.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/bolidi.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto bilografos">
+                    <img src="imagenes/ecoazul.jpg" alt="Producto BIC">
+                    <p>Tinta azul. Punto mediano. 10 piezas</p>
+                    <p>$25.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/ecoazul.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/econegro.jpg" alt="Producto BIC">
+                    <p>Tinta negra. Punto mediano. 10 piezas</p>
+                    <p>$25.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/econegro.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/extrgr.jpg" alt="Producto BIC">
+                    <p>Tinta roja. Punto extra grueso. 12 piezas</p>
+                    <p>$40.00</p>
+                    <p>Disponibles: 2</p>
+                    <button onclick="verProducto('imagenes/bolieg.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/10ball.jpg" alt="Producto BIC">
+                    <p>Tinta azul. Punto mediano. 10 piezas</p>
+                    <p>$25.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/cristalmediano-lapicero.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/lapimulti.jpg" alt="Producto BIC">
+                    <p>3 tintas diferentes. Punto mediano. 8 piezas</p>
+                    <p>$35.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/lapimulti.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/8grueso.jpg" alt="Producto BIC">
+                    <p>8 tintas diferentes. Punto grueso. 12 piezas</p>
+                    <p>$45.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/8bolgrueso.jpg')">Ver producto</button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/4fashion.jpg" alt="Producto BIC">
+                    <p>4 tintas diferentes. Punto ultra fino. 4 piezas</p>
+                    <p>$20.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/fash.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/10fashion.jpg" alt="Producto BIC">
+                    <p>10 tintas diferentes. Punto grueso</p>
+                    <p>$35.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/10cristal.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/15cristalup.jpg" alt="Producto BIC">
+                    <p>8 colores diferentes. 15 piezas.</p>
+                    <p>$50.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/15cristalup.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/fashion.jpg" alt="Producto BIC">
+                    <p>12 colores. 15 piezas</p>
+                    <p>$50.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/fashion.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/2duramas.jpg" alt="Producto BIC"> 
+                    <p>2 colores diferentes, 15 piezas</p>
+                    <p>$40.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/2duramas.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/4maslapiz.jpg" alt="Producto BIC">
+                    <p>4 tintas diferentes. Punto mediano + lápiz gratis. </p>
+                    <p>$25.00</p>
+                    <p>Disponibles: 2</p>
+                    <button onclick="verProducto('imagenes/4maslapiz.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/4tboli.jpg" alt="Producto BIC">
+                    <p>4 tintas diferentes</p>
+                    <p>$25.00</p>
+                    <p>Disponibles: 4</p>
+                    <button onclick="verProducto('imagenes/4tboli.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto boligrafos">
+                    <img src="imagenes/boligel.jpg" alt="Producto BIC">
+                    <p>Bolígrafo gel, tinta negra, punto fino</p>
+                    <p>$30.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/boligel.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto marcatextos">
+                    <img src="imagenes/MarRes.jpg" alt="Producto BIC">
+                    <p>6 tintas diferentes. Punto fino. Marca texto/resaltador</p>
+                    <p>$80.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/MarRes.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto marcatextos">
+                    <img src="imagenes/influore.jpg" alt="Producto BIC">
+                    <p>Tinta amarillo fluorecente. Individuales</p>
+                    <p>$10.00</p>
+                    <p>Disponibles: 13</p>
+                    <button onclick="verProducto('imagenes/influore.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto rotuladores">
+                    <img src="imagenes/5rot.jpg" alt="Producto BIC">
+                    <p>5 colores diferentes. 2 tipos de puntas</p>
+                    <p>$80.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/5rot.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto rotuladores">
+                    <img src="imagenes/6rotpastel.jpg" alt="Producto BIC">
+                    <p>6 tintas pastel diferentes. 2 puntas diferentes</p>
+                    <p>$90.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/6rotpastel.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto colores">
+                    <img src="imagenes/24pastel.jpg" alt="Producto BIC">
+                    <p>Caja con 24 colores pastel</p>
+                    <p>$80.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/24pastel.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto colores">
+                    <img src="imagenes/36pelica.jpg" alt="Producto BIC">
+                    <p>Caja con 36 colores de tonos variados, punta resistente </p>
+                    <p>$160.00</p>
+                    <p>Disponibles: 5</p>
+                    <button onclick="verProducto('imagenes/36pelica.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto colores">
+                    <img src="imagenes/36kids.jpg" alt="Producto BIC">
+                    <p>Caja con 36 colores de tonos variados, punta resistente</p>
+                    <p>$160.00</p>
+                    <p>Disponibles: 3</p>
+                    <button onclick="verProducto('imagenes/36kids.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto colores">
+                    <img src="imagenes/24mas2.jpg" alt="Producto BIC">
+                    <p>Caja con 24 colores de tonos variados + 2 lápices gratis</p>
+                    <p>$90.00</p>
+                    <p>Disponibles: 2</p>
+                    <button onclick="verProducto('imagenes/24mas2.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto colores">
+                    <img src="imagenes/lim8.jpg" alt="Producto BIC">
+                    <p>Caja con 8 colores de tonos variados.Edición limitada. 
+                    Pinta sobre papel, vidrio y madera (lavable) + sacapuntas gratis</p>
+                    <p>$80.00</p>
+                    <p>Disponibles: 2</p>
+                    <button onclick="verProducto('imagenes/lim8.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto colores">
+                    <img src="imagenes/24kid.jpg" alt="Producto BIC">
+                    <p>Caja con 24 colores de tonos vibrantes. Trazo suave</p>
+                    <p>$110.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/24kid.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto colores">
+                    <img src="imagenes/24bicolor.jpg" alt="Producto BIC">
+                    <p>Caja con 24 colores, doble tono en uno solo + sacapuntas gratis</p>
+                    <p>$140.00</p>
+                    <p>Disponibles: 2</p>
+                    <button onclick="verProducto('imagenes/24bicolor.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto colores">
+                    <img src="imagenes/12vibrantes.jpg" alt="Producto BIC">
+                    <p>Caja con 12 colores vibrantes</p>
+                    <p>$70.00</p>
+                    <p>Disponibles: 3</p>
+                    <button onclick="verProducto('imagenes/12vibrantes.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto colores">
+                    <img src="imagenes/12trazosuave.jpg" alt="Producto BIC">
+                    <p>Caja con 12 colores trazo suave</p>
+                    <p>$65.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/12trazosuave.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto colores">
+                    <img src="imagenes/12mas2.jpg" alt="Producto BIC">
+                    <p>Caja con 12 colores forma triangular + 2 lápices gratis</p>
+                    <p>$60.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/12mas2.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto colores">
+                    <img src="imagenes/12bi.jpg" alt="Producto BIC">
+                    <p>Caja con 12 colores, bicolor + sacapuntas gratis</p>
+                    <p>$70.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/12bi.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto colores">
+                    <img src="imagenes/48colores.jpg" alt="Producto BIC">
+                    <p>Caja 48 colores, 2 colores en 1 + sacapuntas gratis</p>
+                    <p>$160.00</p>
+                    <p>Disponibles: 2</p>
+                    <button onclick="verProducto('imagenes/48colores.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto lapices">
+                    <img src="imagenes/caja9.jpg" alt="Producto BIC">
+                    <p>8 lápices de gráfito + sacapuntas gratis</p>
+                    <p>$30.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/caja9.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto lapices">
+                    <img src="imagenes/caja12.jpg" alt="Producto BIC">
+                    <p>caja con 12 lápices de grafito</p>
+                    <p>$40.00</p>
+                    <p>Disponibles: 3</p>
+                    <button onclick="verProducto('imagenes/caja12.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto lapices">
+                    <img src="imagenes/por.NRA.jpg" alt="Producto BIC">
+                    <p>3 lápices portaminas. Punto fino 0.5 mm. 3 colores distintos</p>
+                    <p>$30.00</p>
+                    <p>Disponibles: 2</p>
+                    <button onclick="verProducto('imagenes/por.NRA.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto lapices">
+                    <img src="imagenes/2portaminas.jpg" alt="Producto BIC">
+                    <p>2 lápices portaminas, estilo bolígrafo. Punto 0.5 mm</p>
+                    <p>$35.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/2portaminas.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto correctores">
+                    <img src="imagenes/cintacor.jpg" alt="Producto BIC">
+                    <p>Cinta correctora</p>
+                    <p>$40.00</p>
+                    <p>Disponibles: 2</p>
+                    <button onclick="verProducto('imagenes/cintacor.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto correctores">
+                    <img src="imagenes/brocha.jpg" alt="Producto BIC">
+                    <p>Corrector líquido de brocha. Individual</p>
+                    <p>$15.00</p>
+                    <p>Disponibles: 6</p>
+                    <button onclick="verProducto('imagenes/brocha.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto rastrillos">
+                    <img src="imagenes/rasflex3.jpg" alt="Producto BIC">
+                    <p>Caja con mango + 5 hojas recargables</p>
+                    <p>$80.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/rasflex3.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto rastrillos">
+                    <img src="imagenes/rasind.jpg" alt="Producto BIC">
+                    <p>Rastrillo indivudial. Rasuradas más suaves</p>
+                    <p>$20.00</p>
+                    <p>Disponibles: 2</p>
+                    <button onclick="verProducto('imagenes/rasind.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto rastrillos">
+                    <img src="imagenes/comfor6.jpg" alt="Producto BIC">
+                    <p>Caja con mango + 6 hojas recargables. Hasta 7 meses de duración</p>
+                    <p>$110.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/comfor6.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto marcador">
+                    <img src="imagenes/5marcp.jpg" alt="Producto BIC">
+                    <p>Marcador permanente. 6 colores diferentes vibrantes. Punta ultra fina</p>
+                    <p>$70.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/5marcp.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto marcador">
+                    <img src="imagenes/perm6.jpg" alt="Producto BIC">
+                    <p>Marcador permanente. 6 colores pastel</p>
+                    <p>$70.00</p>
+                    <p>Disponibles: 3</p>
+                    <button onclick="verProducto('imagenes/perm6.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto marcador">
+                    <img src="imagenes/industrial.jpg" alt="Producto BIC">
+                    <p>Marcador permanente negro, uso industrial. Punta cincel</p>
+                    <p>$30.00</p>
+                    <p>Disponibles: 2</p>
+                    <button onclick="verProducto('imagenes/industrial.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto plumones">
+                    <img src="imagenes/12plu.jpg" alt="Producto BIC">
+                    <p>Caja de 12 plumones con colores vribantes</p>
+                    <p>$110.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/12plu.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto plumones">
+                    <img src="imagenes/12plXL.jpg" alt="Producto BIC">
+                    <p>Caja de 12 plumones con colores vibrantes. Punta XL. Lavable</p>
+                    <p>$100s.00</p>
+                    <p>Disponibles: 1</p>
+                    <button onclick="verProducto('imagenes/12plXL.jpg')">
+                        Ver producto</button>
+                </div>
+                <div class="producto plumones">
+                    <img src="imagenes/5pincel.jpg" alt="Producto BIC">
+                    <p>Punta pincel, ideal para lettering. 5 colores diferentes</p>
+                    <p>$70.00</p>
+                    <p>Disponibles: 2</p>
+                    <button onclick="verProducto('imagenes/5pincel.jpg')">Ver producto</button>
+                </div>
+                <div class="producto plumones">
+                    <img src="imagenes/24plumon.jpg" alt="Producto BIC">
+                    <p>24 plumones vibrantes, punto medio</p>
+                    <p>$120.00</p>
+                    <p>Disponibles: 3</p>
+                    <button onclick="verProducto('imagenes/24plumon.jpg')">
+                        Ver producto</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <P>© 2026 Productos BIC</P>
+    </footer>
+    <script>
+        function mostrarCategoria(categoria) {
+            let productos = document.querySelectorAll(".producto");
+
+            productos.forEach(function(producto) {
+
+                if (categoria === "todos") {
+                    producto.style.display = "block";
+                }
+                else if (producto.classList.contains(categoria)) {
+                    producto.style.display = "block";
+                }
+                else {
+                    producto.style.display = "none";
+                }
+            });
+        }
+    </script>
+    <div id="visor" class="visor">
+        <span class="cerrar" onclick="cerrarProducto()">&times;</span>
+        <img id="imagenGrande" src="" alt="Producto BIC">
+    </div>
+
+    <script>
+        function verProducto(imagen) {
+                document.getElementById("imagenGrande").src = imagen;
+                document.getElementById("visor").style.display = "flex";
+        }
+        function cerrarProducto() {
+                document.getElementById("visor").style.display = "none";
+        }
+    </script>
+
+</body>
+</html>
